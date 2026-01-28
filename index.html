@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    
+    <title>Linux Command Line Documentation</title>
+    <link rel="stylesheet" href="styles.css"/>
+  </head>
+  <body>
+    <nav id="navbar">
+      <header>Linux Command Line Documentation</header>
+        <a class="nav-link" href="#Introduction">Introduction</a>
+        <a class="nav-link" href="#Getting_Started">Getting Started</a>
+        <a class="nav-link" href="#Navigating_the_Filesystem">Navigating the Filesystem</a>
+        <a class="nav-link" href="#File_Permissions">File Permissions</a>
+        <a class="nav-link" href="#Process_Management">Process Management</a>
+        <a class="nav-link" href="#Shell_Scripting_Basics">Shell Scripting Basics</a>
+
+    </nav>
+
+
+    
+      <main id="main-doc">
+      
+      <section class="main-section" id="Introduction">
+        <header>Introduction</header>
+        <p>
+          Linux is a family of open-source Unix-like operating systems used
+          widely in servers, desktops, embedded devices, and more.
+        </p>
+        <p>
+          At the heart of Linux productivity is the command line, often accessed
+          through a terminal emulator such as <code>gnome-terminal</code>,
+          <code>konsole</code>, or <code>xterm</code>.
+        </p>
+        <p>
+          Using the command line can feel intimidating at first, but it offers
+          power, automation, and precision that graphical interfaces often
+          cannot match.
+        </p>
+        <ul>
+          <li>Automate repetitive tasks with scripts</li>
+          <li>Manage files and directories efficiently</li>
+          <li>Connect to remote machines securely</li>
+          <li>Monitor and control running processes</li>
+        </ul>
+      </section>
+
+      
+      <section class="main-section" id="Getting_Started">
+        <header>Getting Started</header>
+        <p>
+          To begin using the Linux command line, open a terminal application.
+          On most distributions, you can search for <code>Terminal</code> in the
+          application menu or use a keyboard shortcut such as
+          <code>Ctrl+Alt+T</code>.
+        </p>
+        <p>
+          The prompt usually shows your username, hostname, and current working
+          directory. A simple prompt might look like
+          <code>user@machine:~$</code>, where <code>~</code> represents your
+          home directory.
+        </p>
+        <pre>
+<code># Show your current username
+whoami
+
+# Display basic system information
+uname -a</code>
+        </pre>
+        <p>
+          Most commands follow the pattern <code>command [options] [arguments]</code>.
+          You can view manual pages for many commands using <code>man</code>.
+        </p>
+        <ul>
+          <li>Open a terminal emulator</li>
+          <li>Learn to read the shell prompt</li>
+          <li>Use <code>man</code> for built-in documentation</li>
+          <li>Experiment with simple commands safely</li>
+        </ul>
+      </section>
+
+      
+      <section class="main-section" id="Navigating_the_Filesystem">
+        <header>Navigating the Filesystem</header>
+        <p>
+          Linux organizes files in a single hierarchical directory tree that
+          starts at the root directory <code>/</code>. Every file and directory
+          lives somewhere under this root.
+        </p>
+        <p>
+          Common navigation commands include <code>pwd</code> to show your
+          current working directory, <code>ls</code> to list files, and
+          <code>cd</code> to change directories.
+        </p>
+        <pre>
+<code># Print working directory
+pwd
+
+# List files in the current directory
+ls -lah
+
+# Change to the /etc directory
+cd /etc</code>
+        </pre>
+        <p>
+          Special directory shortcuts include <code>.</code> for the current
+          directory and <code>..</code> for the parent directory. The home
+          directory is usually represented by <code>~</code>.
+        </p>
+        <ul>
+          <li>Use <code>pwd</code> to confirm where you are</li>
+          <li>Use <code>ls -a</code> to see hidden files</li>
+          <li>Use relative paths with <code>.</code> and <code>..</code></li>
+        </ul>
+      </section>
+
+      
+      <section class="main-section" id="File_Permissions">
+        <header>File Permissions</header>
+        <p>
+          Linux uses a permission system to control who can read, write, or
+          execute files and directories. Each file has permissions for the
+          owner, group, and others.
+        </p>
+        <p>
+          You can inspect permissions with <code>ls -l</code>. The first column
+          in the output shows the permission bits, such as
+          <code>-rwxr-xr--</code>.
+        </p>
+        <pre>
+<code># List files with permissions
+ls -l
+
+# Change file permissions (add execute for user)
+chmod u+x script.sh</code>
+        </pre>
+        <p>
+          The <code>chmod</code> command changes permissions, while
+          <code>chown</code> changes file ownership. Be especially careful when
+          modifying permissions on system files.
+        </p>
+        <ul>
+          <li><code>r</code> = read, <code>w</code> = write, <code>x</code> = execute</li>
+          <li>Permissions are set for user, group, and others</li>
+          <li><code>chmod</code> supports symbolic and numeric modes</li>
+          <li>Only privileged users can change some permissions</li>
+        </ul>
+      </section>
+
+      
+      <section class="main-section" id="Process_Management">
+        <header>Process Management</header>
+        <p>
+          A process is a running instance of a program. Linux provides tools to
+          view, filter, and control active processes from the command line.
+        </p>
+        <p>
+          The <code>ps</code> and <code>top</code> commands give insight into
+          what is running on the system, including process IDs (PIDs),
+          resource usage, and ownership.
+        </p>
+        <pre>
+<code># Show processes for the current user
+ps aux | grep bash
+
+# Interactive process viewer
+top</code>
+        </pre>
+        <p>
+          To terminate processes, you can use the <code>kill</code> command with
+          a PID or <code>killall</code> with a program name. Always try to shut
+          down programs gracefully before forcing them to exit.
+        </p>
+        <ul>
+          <li>Use <code>ps</code> for snapshots of running processes</li>
+          <li>Use <code>top</code> or <code>htop</code> for live monitoring</li>
+          <li>Send signals with <code>kill</code> to control processes</li>
+        </ul>
+      </section>
+
+      
+      <section class="main-section" id="Shell_Scripting_Basics">
+        <header>Shell Scripting Basics</header>
+        <p>
+          Shell scripts let you combine multiple commands into a single
+          executable file, enabling automation of complex or repetitive tasks.
+        </p>
+        <p>
+          A simple Bash script begins with a shebang line, followed by commands
+          you would normally type into the shell.
+        </p>
+        <pre>
+<code>#!/bin/bash
+echo "Hello from a script!"
+date</code>
+        </pre>
+        <p>
+          After saving your script, you make it executable with
+          <code>chmod +x script.sh</code> and run it using
+          <code>./script.sh</code>. Scripts can accept arguments, use variables,
+          loops, and conditionals.
+        </p>
+        <ul>
+          <li>Start scripts with a proper shebang line</li>
+          <li>Use variables like <code>$HOME</code> and <code>$1</code></li>
+          <li>Add comments with <code>#</code> to document your code</li>
+          <li>Test scripts on sample data before automating critical tasks</li>
+        </ul>
+      </section>
+    </main>
+      
+
+    
+  </body>
+
+</html>
